@@ -102,6 +102,17 @@ Split first, balance only the training part, so each patient is tested once by a
 | Logistic regression | 195 | 1,266 | 74.2% | 0.836 |
 | Always answering no stroke | 0 | 0 | 95.1% | 0.500 |
 
+## Run the 2026 recheck
+
+The recheck is one script, [recheck_2026/recheck_2026.py](recheck_2026/recheck_2026.py), kept apart from the notebook and the script of the published paper. Put the dataset in `data/` as described in [data/README.md](data/README.md), then run
+
+```bash
+pip install -r requirements.txt
+python recheck_2026/recheck_2026.py
+```
+
+It prints the table above, and the false positives of each model when its cutoff is lowered until it finds 80% of the strokes. It ran with Python 3, scikit-learn 1.10.0, xgboost 3.5.0 and imbalanced-learn 0.14.2, and other versions can give slightly different counts.
+
 ## This repository
 
 The notebook and script in this repository do the following.
