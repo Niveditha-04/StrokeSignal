@@ -111,7 +111,7 @@ pip install -r requirements.txt
 python recheck_2026/recheck_2026.py
 ```
 
-It prints the table above, and the false positives of each model when its cutoff is lowered until it finds 80% of the strokes. It ran with Python 3, scikit-learn 1.10.0, xgboost 3.5.0 and imbalanced-learn 0.14.2, and other versions can give slightly different counts.
+It prints the table above with the average precision (AP), and the strokes found and false positives of each model when its cutoff is set to find 80% of the strokes. Those cutoffs are chosen inside the training folds, so the test patients play no part in the choice. Add `--repeats 20` to also see the minimum and maximum across 20 repeats, which takes a few minutes. These are not confidence intervals. It ran with Python 3, scikit-learn 1.10.0, xgboost 3.5.0 and imbalanced-learn 0.14.2, and other versions can give slightly different counts.
 
 ## This repository
 
